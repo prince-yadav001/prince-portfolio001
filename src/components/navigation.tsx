@@ -14,9 +14,9 @@ export function Navigation() {
 
   const navigation = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/#about" },
+    { name: "About", href: "/about" },
     { name: "Projects", href: "/projects" },
-    { name: "Blog", href: "/#blog" },
+    { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -43,7 +43,7 @@ export function Navigation() {
                   href={item.href}
                   data-testid={`nav-${item.name.toLowerCase()}`}
                   className={`text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary-foreground transition-colors duration-200 px-3 py-2 text-sm font-medium ${
-                    (pathname === item.href || (item.href.includes('/#') && pathname === '/')) ? 'text-primary' : ''
+                    pathname === item.href ? 'text-primary' : ''
                   }`}
                 >
                   {item.name}

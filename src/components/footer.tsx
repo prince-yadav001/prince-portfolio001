@@ -59,7 +59,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link 
-                  href="/#about"
+                  href="/about"
                   data-testid="footer-nav-about"
                   className="text-gray-400 hover:text-white transition-colors duration-200"
                 >
@@ -68,7 +68,7 @@ export function Footer() {
               </li>
               <li>
                 <Link 
-                  href="/#projects"
+                  href="/projects"
                   data-testid="footer-nav-projects"
                   className="text-gray-400 hover:text-white transition-colors duration-200"
                 >
@@ -77,7 +77,7 @@ export function Footer() {
               </li>
               <li>
                 <Link 
-                  href="/#blog"
+                  href="/blog"
                   data-testid="footer-nav-blog"
                   className="text-gray-400 hover:text-white transition-colors duration-200"
                 >
@@ -86,7 +86,7 @@ export function Footer() {
               </li>
               <li>
                 <Link 
-                  href="/#contact"
+                  href="/contact"
                   data-testid="footer-nav-contact"
                   className="text-gray-400 hover:text-white transition-colors duration-200"
                 >
