@@ -63,11 +63,18 @@ function useAuth() {
   const login = useMutation({
     mutationFn: async (data: LoginForm) => {
       const response = await apiRequest("POST", "/api/auth/login", data);
+      
+      const responseData = await response.json().catch(() => {
+        // This catch block runs if the response is not valid JSON
+        throw new Error("The server returned an unexpected response. Please try again.");
+      });
+
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ message: "An unknown error occurred" }));
-        throw new Error(errorData.message || "Login failed");
+        // Use the message from the JSON response, or a default error message
+        throw new Error(responseData.message || "Login failed due to an unknown server error.");
       }
-      return response.json();
+      
+      return responseData;
     },
     onSuccess: (data) => {
       queryClient.setQueryData(["/api/auth/me"], data);
