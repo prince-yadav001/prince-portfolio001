@@ -22,8 +22,11 @@ export default function WorkPage() {
             <span>{portfolioData.name}</span>
           </Link>
           <nav className="hidden items-center gap-4 md:flex">
+            <Link href="/#home" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Home</Link>
+            <Link href="/#about" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">About</Link>
             <Link href="/work" className="text-sm font-medium text-primary">Work</Link>
             <Link href="/projects" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Projects</Link>
+            <Link href="/#blog" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Blog</Link>
             <Link href="/contact" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Contact</Link>
           </nav>
           <Button onClick={toggleMenu} variant="ghost" size="icon" className="md:hidden">
@@ -33,8 +36,11 @@ export default function WorkPage() {
         {isMenuOpen && (
           <div className="md:hidden">
             <nav className="flex flex-col items-center gap-4 py-4">
+              <Link href="/#home" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>Home</Link>
+              <Link href="/#about" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>About</Link>
               <Link href="/work" className="text-sm font-medium text-primary" onClick={toggleMenu}>Work</Link>
               <Link href="/projects" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>Projects</Link>
+              <Link href="/#blog" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>Blog</Link>
               <Link href="/contact" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>Contact</Link>
             </nav>
           </div>

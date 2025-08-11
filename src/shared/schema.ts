@@ -38,12 +38,15 @@ export const insertTestimonialSchema = z.object({
 export type InsertTestimonial = z.infer<typeof insertTestimonialSchema>;
 export type Testimonial = InsertTestimonial & { id: string };
 
-export type Message = {
+export const insertMessageSchema = z.object({
+    name: z.string().min(1, "Name is required"),
+    email: z.string().email("Invalid email address"),
+    subject: z.string().optional(),
+    message: z.string().min(1, "Message is required"),
+});
+export type InsertMessage = z.infer<typeof insertMessageSchema>;
+export type Message = InsertMessage & {
     id: string;
-    name: string;
-    email: string;
-    subject?: string;
-    message: string;
     read: boolean;
     createdAt: string;
 }

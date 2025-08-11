@@ -9,6 +9,9 @@ import {
   Github,
   Menu,
   X,
+  Home,
+  User,
+  FileText,
 } from "lucide-react";
 import { portfolioData } from "@/lib/data";
 import { Button } from "@/components/ui/button";
@@ -21,6 +24,7 @@ import { ProjectsPage } from "@/components/projects-section";
 import { WorkPage } from "@/components/work-section";
 import { AboutSection } from "@/components/about-section";
 import { BlogSection } from "@/components/blog-section";
+import { ContactSection } from "@/components/contact-section";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 type RewriterState = {
@@ -58,8 +62,11 @@ export default function PortfolioPage() {
               <span>{portfolioData.name}</span>
             </Link>
             <nav className="hidden items-center gap-4 md:flex">
+              <Link href="/#home" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Home</Link>
+              <Link href="/#about" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">About</Link>
               <Link href="/work" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Work</Link>
               <Link href="/projects" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Projects</Link>
+              <Link href="/#blog" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Blog</Link>
               <Link href="/contact" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">Contact</Link>
             </nav>
             <Button onClick={toggleMenu} variant="ghost" size="icon" className="md:hidden">
@@ -69,8 +76,11 @@ export default function PortfolioPage() {
           {isMenuOpen && (
             <div className="md:hidden">
               <nav className="flex flex-col items-center gap-4 py-4">
+                <Link href="/#home" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>Home</Link>
+                <Link href="/#about" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>About</Link>
                 <Link href="/work" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>Work</Link>
                 <Link href="/projects" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>Projects</Link>
+                <Link href="/#blog" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>Blog</Link>
                 <Link href="/contact" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary" onClick={toggleMenu}>Contact</Link>
               </nav>
             </div>
@@ -82,7 +92,7 @@ export default function PortfolioPage() {
           <AboutSection />
 
           <div className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20">
-              <section id="about" className="text-center">
+              <section id="bio" className="text-center">
                   <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl md:text-6xl font-headline">
                       {portfolioData.name}
                   </h1>
@@ -157,6 +167,7 @@ export default function PortfolioPage() {
                   </div>
               </section>
           </div>
+          <ContactSection />
         </main>
         
         <footer className="border-t bg-secondary/30">
