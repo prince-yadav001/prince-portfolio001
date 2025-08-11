@@ -12,10 +12,11 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ContentRewriter } from "@/components/content-rewriter";
 import { HeroSection } from "@/components/herosection";
-import { ProjectsPage } from "@/components/projects-section";
-import { WorkPage } from "@/components/work-section";
+import { ProjectsPage as ProjectsSection } from "@/components/projects-section";
+import { WorkPage as WorkSection } from "@/components/work-section";
 import { AboutSection } from "@/components/about-section";
 import { BlogSection } from "@/components/blog-section";
+import { TestimonialsSection } from "@/components/testimonials-section";
 import { ContactSection } from "@/components/contact-section";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Footer } from "@/components/footer";
@@ -50,50 +51,22 @@ export default function PortfolioPage() {
           <AboutSection />
 
           <div className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20">
-              <section id="bio" className="text-center">
-                  <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl md:text-6xl font-headline">
-                      {portfolioData.name}
-                  </h1>
-                  <p className="mt-3 text-lg font-medium text-foreground sm:text-xl md:text-2xl">
-                      {portfolioData.title}
-                  </p>
-                  <div className="relative mx-auto mt-6 max-w-2xl">
-                      <p className="text-muted-foreground">{bio}</p>
-                      <Button
-                      variant="ghost"
-                      size="icon"
-                      className="absolute -top-2 -right-2 h-7 w-7"
-                      onClick={() => openRewriter(bio, setBio)}
-                      >
-                      <Wand2 className="h-4 w-4" />
-                      <span className="sr-only">Rewrite with AI</span>
-                      </Button>
-                  </div>
-                  <div className="mt-8 flex flex-wrap justify-center gap-4">
-                      <Button asChild>
-                      <Link href="/contact">Contact Me</Link>
-                      </Button>
-                      <Button variant="outline" asChild>
-                      <a href={portfolioData.githubRepoUrl} target="_blank" rel="noopener noreferrer">
-                          <Github className="mr-2 h-4 w-4"/>
-                          View Source
-                      </a>
-                      </Button>
-                  </div>
-              </section>
-
               <Separator className="my-16" />
               
-              <WorkPage />
+              <WorkSection />
 
               <Separator className="my-16" />
 
-              <ProjectsPage />
+              <ProjectsSection />
 
               <Separator className="my-16" />
               
               <BlogSection />
+          </div>
+          
+          <TestimonialsSection />
 
+          <div className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20">
               <Separator className="my-16" />
 
               <section id="education-skills" className="grid gap-16 md:grid-cols-2">
