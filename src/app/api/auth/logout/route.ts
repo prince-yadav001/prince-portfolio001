@@ -1,3 +1,4 @@
+
 import { NextResponse } from 'next/server';
 
 // This is a mock API route for admin logout.

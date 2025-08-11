@@ -1,3 +1,4 @@
+
 import { NextResponse } from 'next/server';
 
 // This is a mock API route to check the current user's authentication status.
