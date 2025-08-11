@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ContentRewriter } from "@/components/content-rewriter";
+import { Footer } from "@/components/footer";
 
 type RewriterState = {
   isOpen: boolean;
@@ -41,7 +42,7 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-bold">
@@ -74,7 +75,7 @@ export default function ProjectsPage() {
         )}
       </header>
 
-      <main className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20">
+      <main className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20 flex-grow">
         <section id="projects" className="space-y-12">
           <h2 className="text-3xl font-bold tracking-tight text-center font-headline">Projects</h2>
           <div className="grid gap-8 md:grid-cols-2">
@@ -134,6 +135,7 @@ export default function ProjectsPage() {
         originalContent={rewriterState.content}
         onContentRewritten={rewriterState.onRewrite}
       />
+      <Footer />
     </div>
   );
 }

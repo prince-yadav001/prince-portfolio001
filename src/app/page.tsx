@@ -26,6 +26,7 @@ import { AboutSection } from "@/components/about-section";
 import { BlogSection } from "@/components/blog-section";
 import { ContactSection } from "@/components/contact-section";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Footer } from "@/components/footer";
 
 type RewriterState = {
   isOpen: boolean;
@@ -170,14 +171,7 @@ export default function PortfolioPage() {
           <ContactSection />
         </main>
         
-        <footer className="border-t bg-secondary/30">
-          <div className="container mx-auto max-w-5xl px-4 py-6 text-center text-sm text-muted-foreground">
-              <p>&copy; {new Date().getFullYear()} {portfolioData.name}. All Rights Reserved.</p>
-              <p className="mt-1">
-                Original portfolio code available at <a href={portfolioData.githubRepoUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">GitHub</a>.
-              </p>
-          </div>
-        </footer>
+        <Footer />
 
         <ContentRewriter
           open={rewriterState.isOpen}

@@ -8,13 +8,14 @@ import { Separator } from "@/components/ui/separator";
 import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Footer } from "@/components/footer";
 
 export default function WorkPage() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
        <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-bold">
@@ -47,7 +48,7 @@ export default function WorkPage() {
         )}
       </header>
 
-      <main className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20">
+      <main className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20 flex-grow">
         <section id="work" className="space-y-12">
           <h2 className="text-3xl font-bold tracking-tight text-center font-headline">Work History</h2>
           <div className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:h-full before:w-0.5 before:bg-border before:md:mx-auto">
@@ -74,6 +75,7 @@ export default function WorkPage() {
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }

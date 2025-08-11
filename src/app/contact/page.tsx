@@ -8,6 +8,7 @@ import { portfolioData } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { ContactSection } from "@/components/contact-section";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Footer } from "@/components/footer";
 
 const queryClient = new QueryClient();
 
@@ -17,7 +18,7 @@ export default function ContactPage() {
 
   return (
     <QueryClientProvider client={queryClient}>
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
        <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-bold">
@@ -50,9 +51,10 @@ export default function ContactPage() {
         )}
       </header>
 
-      <main>
+      <main className="flex-grow">
         <ContactSection />
       </main>
+      <Footer />
     </div>
     </QueryClientProvider>
   );
