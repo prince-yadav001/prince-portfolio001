@@ -19,6 +19,7 @@ import Image from "next/image";
 import { HeroSection } from "@/components/herosection";
 import { ProjectsPage } from "@/components/projects-section";
 import { WorkPage } from "@/components/work-section";
+import { AboutSection } from "@/components/about-section";
 
 type RewriterState = {
   isOpen: boolean;
@@ -73,6 +74,7 @@ export default function PortfolioPage() {
 
       <main>
         <HeroSection />
+        <AboutSection />
 
         <div className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20">
             <section id="about" className="text-center">
