@@ -10,12 +10,12 @@ export async function POST(req: Request) {
     // IMPORTANT: This is a mock authentication.
     // In a real-world scenario, you should use a secure authentication provider
     // and never hardcode credentials.
-    if (username === "admin" && password === "admin") {
+    if (username === "testuser" && password === "testpassword") {
       // In a real app, you would generate a JWT or session token here.
       // For this mock, we'll just return a user object.
       const user = {
         id: "1",
-        username: "admin",
+        username: "testuser",
       };
 
       return NextResponse.json({ user }, { status: 200 });

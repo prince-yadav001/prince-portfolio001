@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
@@ -128,8 +128,11 @@ function LoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
-          <p className="text-gray-600 dark:text-gray-400">
+          <CardDescription className="text-gray-600 dark:text-gray-400">
             Access the admin dashboard
+          </CardDescription>
+          <p className="text-sm text-muted-foreground pt-2">
+            Username: <span className="font-mono text-primary">testuser</span> | Password: <span className="font-mono text-primary">testpassword</span>
           </p>
         </CardHeader>
         <CardContent>
