@@ -17,6 +17,7 @@ export async function POST(req: Request) {
       const user = {
         id: "1",
         username: "testuser",
+        name: "Test User",
       };
 
       return NextResponse.json({ user }, { status: 200 });
@@ -25,6 +26,6 @@ export async function POST(req: Request) {
     }
   } catch (error) {
     console.error("Login error:", error);
-    return NextResponse.json({ message: "An unexpected error occurred" }, { status: 500 });
+    return NextResponse.json({ message: "An unexpected error occurred during login." }, { status: 500 });
   }
 }
