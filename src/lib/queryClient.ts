@@ -19,8 +19,8 @@ export async function apiRequest(
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
   });
-
-  await throwIfResNotOk(res);
+  // NOTE: We are NOT throwing here anymore on bad responses.
+  // The calling code is responsible for checking res.ok.
   return res;
 }
 
