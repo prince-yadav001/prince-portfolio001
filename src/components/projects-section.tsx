@@ -6,6 +6,7 @@ import {
   Wand2,
   ExternalLink,
   Github,
+  Code2
 } from "lucide-react";
 import { portfolioData } from "@/lib/data";
 import { Button } from "@/components/ui/button";
@@ -19,28 +20,63 @@ type RewriterState = {
   onRewrite: (newContent: string) => void;
 };
 
+const filterCategories = [
+    { key: "all", label: "All Projects" },
+    { key: "next.js", label: "Next.js" },
+    { key: "react", label: "React" },
+    { key: "fullstack", label: "Full Stack" },
+];
+
 export function ProjectsPage() {
-  const [projectDescriptions, setProjectDescriptions] = useState(
-    Object.fromEntries(portfolioData.projects.map(p => [p.title, p.description]))
-  );
+    const [activeFilter, setActiveFilter] = useState("all");
+    const [projectDescriptions, setProjectDescriptions] = useState(
+        Object.fromEntries(portfolioData.projects.map(p => [p.title, p.description]))
+    );
 
-  const [rewriterState, setRewriterState] = useState<RewriterState>({
-    isOpen: false,
-    content: "",
-    onRewrite: () => {},
-  });
+    const [rewriterState, setRewriterState] = useState<RewriterState>({
+        isOpen: false,
+        content: "",
+        onRewrite: () => {},
+    });
 
 
-  const openRewriter = (content: string, onRewrite: (newContent:string) => void) => {
-    setRewriterState({ isOpen: true, content, onRewrite });
-  };
+    const openRewriter = (content: string, onRewrite: (newContent:string) => void) => {
+        setRewriterState({ isOpen: true, content, onRewrite });
+    };
+
+    const filteredProjects = portfolioData.projects.filter(project => {
+        if (activeFilter === "all") return true;
+        return project.tags.map(t => t.toLowerCase()).includes(activeFilter);
+    });
 
   return (
     <>
         <section id="projects" className="space-y-12">
           <h2 className="text-3xl font-bold tracking-tight text-center font-headline">Projects</h2>
+          
+          <div className="flex justify-center mb-12">
+            <div className="relative">
+                <select
+                value={activeFilter}
+                onChange={(e) => setActiveFilter(e.target.value)}
+                className="px-6 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full font-medium text-gray-900 dark:text-white focus:ring-2 focus:ring-primary appearance-none cursor-pointer min-w-48"
+                >
+                {filterCategories.map(category => (
+                    <option key={category.key} value={category.key}>
+                    {category.label}
+                    </option>
+                ))}
+                </select>
+                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                <svg className="w-4 h-4 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+                </div>
+            </div>
+            </div>
+
           <div className="grid gap-8 md:grid-cols-2">
-            {portfolioData.projects.map((project, index) => (
+            {filteredProjects.map((project, index) => (
               <Card key={index} className="flex flex-col overflow-hidden shadow-md transition-shadow hover:shadow-xl">
                 <Image
                   src={project.imageUrl}
