@@ -1,22 +1,27 @@
-import { Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
 
 export const portfolioData = {
-  name: 'Prince Kumar',
+  name: 'Prince',
   title: 'Full Stack Developer',
   bio: 'A passionate Full Stack Developer with experience in building scalable web applications using modern technologies. I love solving complex problems and learning new skills. My expertise lies in React, Next.js, Node.js, and crafting beautiful user interfaces.',
   contact: {
-    email: 'princebhai713@gmail.com',
+    email: 'pb6620113@gmail.com',
     social: [
       {
         name: 'GitHub',
-        url: 'https://github.com/Princebhai713',
+        url: 'https://github.com/prince-yadav001',
         icon: Github,
       },
       {
         name: 'LinkedIn',
-        url: 'https://www.linkedin.com/in/prince-kumar-a262bb1bb/',
+        url: 'https://www.linkedin.com/in/prince-yadav-portfolio/',
         icon: Linkedin,
       },
+      {
+        name: 'Twitter',
+        url: 'https://x.com/princebhai45',
+        icon: Twitter
+      }
     ],
   },
   githubRepoUrl: 'https://github.com/Princebhai713/portfolio.git',

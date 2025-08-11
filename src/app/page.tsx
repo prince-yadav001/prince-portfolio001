@@ -5,21 +5,20 @@ import Link from "next/link";
 import {
   Briefcase,
   GraduationCap,
-  Mail,
   Wand2,
-  ExternalLink,
   Github,
-  Code2,
   Menu,
   X,
 } from "lucide-react";
 import { portfolioData } from "@/lib/data";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ContentRewriter } from "@/components/content-rewriter";
 import Image from "next/image";
+import { HeroSection } from "@/components/herosection";
+import { ProjectsPage } from "@/components/projects-section";
+import { WorkPage } from "@/components/work-section";
 
 type RewriterState = {
   isOpen: boolean;
@@ -29,10 +28,7 @@ type RewriterState = {
 
 export default function PortfolioPage() {
   const [bio, setBio] = useState(portfolioData.bio);
-  const [projectDescriptions, setProjectDescriptions] = useState(
-    Object.fromEntries(portfolioData.projects.map(p => [p.title, p.description]))
-  );
-
+  
   const [rewriterState, setRewriterState] = useState<RewriterState>({
     isOpen: false,
     content: "",
@@ -75,69 +71,81 @@ export default function PortfolioPage() {
         )}
       </header>
 
-      <main className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20">
-        <section id="about" className="text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl md:text-6xl font-headline">
-            {portfolioData.name}
-          </h1>
-          <p className="mt-3 text-lg font-medium text-foreground sm:text-xl md:text-2xl">
-            {portfolioData.title}
-          </p>
-          <div className="relative mx-auto mt-6 max-w-2xl">
-            <p className="text-muted-foreground">{bio}</p>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute -top-2 -right-2 h-7 w-7"
-              onClick={() => openRewriter(bio, setBio)}
-            >
-              <Wand2 className="h-4 w-4" />
-              <span className="sr-only">Rewrite with AI</span>
-            </Button>
-          </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button asChild>
-              <Link href="/contact">Contact Me</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <a href={portfolioData.githubRepoUrl} target="_blank" rel="noopener noreferrer">
-                <Github className="mr-2 h-4 w-4"/>
-                View Source
-              </a>
-            </Button>
-          </div>
-        </section>
+      <main>
+        <HeroSection />
 
-        <Separator className="my-16" />
+        <div className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20">
+            <section id="about" className="text-center">
+                <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl md:text-6xl font-headline">
+                    {portfolioData.name}
+                </h1>
+                <p className="mt-3 text-lg font-medium text-foreground sm:text-xl md:text-2xl">
+                    {portfolioData.title}
+                </p>
+                <div className="relative mx-auto mt-6 max-w-2xl">
+                    <p className="text-muted-foreground">{bio}</p>
+                    <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute -top-2 -right-2 h-7 w-7"
+                    onClick={() => openRewriter(bio, setBio)}
+                    >
+                    <Wand2 className="h-4 w-4" />
+                    <span className="sr-only">Rewrite with AI</span>
+                    </Button>
+                </div>
+                <div className="mt-8 flex flex-wrap justify-center gap-4">
+                    <Button asChild>
+                    <Link href="/contact">Contact Me</Link>
+                    </Button>
+                    <Button variant="outline" asChild>
+                    <a href={portfolioData.githubRepoUrl} target="_blank" rel="noopener noreferrer">
+                        <Github className="mr-2 h-4 w-4"/>
+                        View Source
+                    </a>
+                    </Button>
+                </div>
+            </section>
 
-        <section id="education-skills" className="grid gap-16 md:grid-cols-2">
-            <div className="space-y-8">
-              <h2 className="text-3xl font-bold tracking-tight text-center font-headline">Education</h2>
-              {portfolioData.education.map((edu, index) => (
-                <div key={index} className="flex gap-4">
-                  <div className="mt-1">
-                    <div className="rounded-full bg-primary p-2">
-                      <GraduationCap className="h-5 w-5 text-primary-foreground" />
+            <Separator className="my-16" />
+            
+            <WorkPage />
+
+            <Separator className="my-16" />
+
+            <ProjectsPage />
+
+            <Separator className="my-16" />
+
+            <section id="education-skills" className="grid gap-16 md:grid-cols-2">
+                <div className="space-y-8">
+                <h2 className="text-3xl font-bold tracking-tight text-center font-headline">Education</h2>
+                {portfolioData.education.map((edu, index) => (
+                    <div key={index} className="flex gap-4">
+                    <div className="mt-1">
+                        <div className="rounded-full bg-primary p-2">
+                        <GraduationCap className="h-5 w-5 text-primary-foreground" />
+                        </div>
                     </div>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">{edu.institution}</h3>
-                    <p className="text-muted-foreground">{edu.degree}</p>
-                    <p className="text-sm text-muted-foreground">{edu.period}</p>
-                  </div>
+                    <div>
+                        <h3 className="font-semibold">{edu.institution}</h3>
+                        <p className="text-muted-foreground">{edu.degree}</p>
+                        <p className="text-sm text-muted-foreground">{edu.period}</p>
+                    </div>
+                    </div>
+                ))}
                 </div>
-              ))}
-            </div>
 
-            <div className="space-y-8">
-                <h2 className="text-3xl font-bold tracking-tight text-center font-headline">Skills</h2>
-                <div className="flex flex-wrap gap-2 justify-center">
-                    {portfolioData.skills.map((skill) => (
-                        <Badge key={skill} variant="default" className="text-sm px-3 py-1 shadow-sm">{skill}</Badge>
-                    ))}
+                <div className="space-y-8">
+                    <h2 className="text-3xl font-bold tracking-tight text-center font-headline">Skills</h2>
+                    <div className="flex flex-wrap gap-2 justify-center">
+                        {portfolioData.skills.map((skill) => (
+                            <Badge key={skill} variant="default" className="text-sm px-3 py-1 shadow-sm">{skill}</Badge>
+                        ))}
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
       </main>
       
       <footer className="border-t bg-secondary/30">
