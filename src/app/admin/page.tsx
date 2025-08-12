@@ -1135,12 +1135,12 @@ function AdminDashboard() {
                       {project.description}
                     </p>
                     <div className="flex flex-wrap gap-1 mb-3">
-                      {project.technologies.slice(0, 3).map((tech) => (
+                      {Array.isArray(project.technologies) && project.technologies.slice(0, 3).map((tech) => (
                         <Badge key={tech} variant="secondary" className="text-xs">
                           {tech}
                         </Badge>
                       ))}
-                      {project.technologies.length > 3 && (
+                      {Array.isArray(project.technologies) && project.technologies.length > 3 && (
                         <Badge variant="outline" className="text-xs">
                           +{project.technologies.length - 3}
                         </Badge>
