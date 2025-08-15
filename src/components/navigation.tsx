@@ -16,6 +16,7 @@ export function Navigation() {
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
     { name: "Projects", href: "/projects" },
+    { name: "Work", href: "/work" },
     { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contact" },
   ];
