@@ -1,22 +1,12 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
 import { portfolioData } from "@/lib/data";
 import { Download, ArrowRight, Code2, Mail } from "lucide-react";
+import Link from "next/link";
 
 export function HeroSection() {
-  const scrollToProjects = () => {
-    const element = document.querySelector("#projects");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const downloadResume = () => {
-    // TODO: Implement resume download functionality
-    console.log("Download resume functionality would be implemented here");
-  };
-
   return (
     <section id="home" className="pt-16 min-h-screen flex items-center bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -36,23 +26,27 @@ export function HeroSection() {
 
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
                 <Button 
-                  onClick={scrollToProjects}
+                  asChild
                   data-testid="button-view-work"
                   size="lg"
                   className="font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg"
                 >
-                  View My Work
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <Link href="/projects">
+                    View My Work
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
                 </Button>
                 <Button 
                   variant="outline"
                   size="lg"
-                  onClick={downloadResume}
+                  asChild
                   data-testid="button-download-resume"
                   className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold transition-all duration-200"
                 >
-                  <Download className="mr-2 h-4 w-4" />
-                  Download Resume
+                  <a href="/resume.pdf" download="Prince-Resume.pdf">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download Resume
+                  </a>
                 </Button>
               </div>
 

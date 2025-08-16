@@ -1,138 +1,119 @@
-"use client";
 
-import { useQuery, QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Clock, ArrowRight, FileText } from "lucide-react";
-import type { BlogPost } from "@/shared/schema";
+import { notFound } from "next/navigation";
+import type { Metadata } from 'next'
 import { apiRequest } from "@/lib/queryClient";
+import type { BlogPost } from "@/shared/schema";
 import { Footer } from "@/components/footer";
+import { Clock, Calendar, Tag } from "lucide-react";
 
-function BlogPageContent() {
-    const { data: blogPosts = [], isLoading } = useQuery<BlogPost[]>({
-        queryKey: ["/api/blog/all"],
-        queryFn: () => apiRequest("GET", "/api/blog/all").then(r => r.json()),
-    });
 
-    if (isLoading) {
-        return (
-          <section id="blog" className="py-20 bg-white dark:bg-gray-900">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center mb-16">
-                <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Latest Blog Posts</h2>
-              </div>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {[...Array(3)].map((_, i) => (
-                  <div key={i} className="bg-gray-50 dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg animate-pulse">
-                    <div className="w-full h-48 bg-gray-300 dark:bg-gray-700"></div>
-                    <div className="p-6">
-                      <div className="h-6 bg-gray-300 dark:bg-gray-700 rounded mb-2"></div>
-                      <div className="h-4 bg-gray-300 dark:bg-gray-700 rounded mb-4"></div>
-                      <div className="flex gap-2 mb-4">
-                        <div className="h-6 w-16 bg-gray-300 dark:bg-gray-700 rounded-full"></div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        );
-      }
-
-    return (
-        <div className="min-h-screen bg-background text-foreground flex flex-col pt-16">
-            <main className="container mx-auto max-w-5xl px-4 py-12 md:px-6 md:py-20 flex-grow">
-                <section id="blog" className="py-20 bg-white dark:bg-gray-900">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-16">
-                    <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">All Blog Posts</h2>
-                    <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-                        Thoughts on web development, technology trends, and lessons learned along the way.
-                    </p>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {blogPosts.length === 0 ? (
-                        <div className="col-span-full text-center py-16">
-                        <p className="text-gray-500 dark:text-gray-400 text-lg">
-                            No blog posts published yet. Check back soon!
-                        </p>
-                        </div>
-                    ) : (
-                        blogPosts.map(post => (
-                        <Card
-                            key={post.id}
-                            data-testid={`blog-post-${post.id}`}
-                            className="bg-gray-50 dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
-                        >
-                            {post.imageUrl ? (
-                            <img
-                                src={post.imageUrl}
-                                alt={post.title}
-                                className="w-full h-48 object-cover"
-                            />
-                            ) : (
-                            <div className="w-full h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
-                                <FileText className="text-white h-12 w-12" />
-                            </div>
-                            )}
-                            <CardContent className="p-6">
-                            <div className="flex items-center mb-4">
-                                {post.tags.length > 0 && (
-                                <Badge variant="default" className="mr-2">
-                                    {post.tags[0]}
-                                </Badge>
-                                )}
-                                <div className="flex items-center text-gray-500 dark:text-gray-400 text-sm">
-                                <Clock className="h-4 w-4 mr-1" />
-                                {post.readTime} min read
-                                </div>
-                            </div>
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
-                                {post.title}
-                            </h3>
-                            <p className="text-gray-600 dark:text-gray-400 mb-4">
-                                {post.excerpt}
-                            </p>
-                            <div className="flex items-center justify-between">
-                                <span className="text-gray-500 dark:text-gray-400 text-sm">
-                                {new Date(post.createdAt).toLocaleDateString('en-US', {
-                                    year: 'numeric',
-                                    month: 'long',
-                                    day: 'numeric'
-                                })}
-                                </span>
-                                <Link
-                                href={`/blog/${post.id}`}
-                                data-testid={`blog-read-more-${post.id}`}
-                                className="text-primary hover:underline font-medium flex items-center gap-1"
-                                >
-                                Read More
-                                <ArrowRight className="h-4 w-4" />
-                                </Link>
-                            </div>
-                            </CardContent>
-                        </Card>
-                        ))
-                    )}
-                    </div>
-                </div>
-                </section>
-            </main>
-            <Footer />
-        </div>
-    );
+// This function fetches all posts to generate the static paths
+export async function generateStaticParams() {
+  try {
+    const posts: BlogPost[] = await apiRequest("GET", "http://localhost:9002/api/blog/all").then(r => r.json());
+    return posts.map((post) => ({
+      id: post.id.toString(),
+    }));
+  } catch (error) {
+    console.error("Failed to generate static params for blog posts:", error);
+    return [];
+  }
 }
 
-const queryClient = new QueryClient();
+// This function generates the metadata for a specific post
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const { id } = params;
+  try {
+    const post: BlogPost = await apiRequest("GET", `http://localhost:9002/api/blog/all`).then(r => r.json()).then(posts => posts.find(p => p.id === id));
+    
+    if (!post) {
+      return {
+        title: "Post Not Found",
+        description: "This blog post could not be found.",
+      };
+    }
 
-export default function BlogPage() {
-    return (
-        <QueryClientProvider client={queryClient}>
-            <BlogPageContent />
-        </QueryClientProvider>
-    )
+    return {
+      title: `${post.title} | Prince's Blog`,
+      description: post.excerpt,
+      openGraph: {
+        title: post.title,
+        description: post.excerpt,
+        type: 'article',
+        images: [post.imageUrl || 'https://i.postimg.cc/DwZ0sQWH/IMG-20250130-WA0002-removebg-preview-1.png'],
+      },
+    };
+  } catch (error) {
+    console.error("Failed to generate metadata for blog post:", error);
+    return {
+        title: "Error",
+        description: "There was an error loading this blog post.",
+    }
+  }
+}
+
+async function getPost(id: string): Promise<BlogPost | null> {
+    try {
+        const post = await apiRequest("GET", `http://localhost:9002/api/blog/all`).then(r => r.json()).then(posts => posts.find(p => p.id === id));
+        return post || null;
+    } catch (error) {
+        console.error("Failed to fetch post:", error);
+        return null;
+    }
+}
+
+export default async function BlogPostPage({ params }: { params: { id: string } }) {
+  const post = await getPost(params.id);
+
+  if (!post) {
+    notFound();
+  }
+
+  return (
+    <div className="min-h-screen bg-background text-foreground flex flex-col pt-16">
+      <main className="flex-grow">
+        <article className="container mx-auto max-w-3xl px-4 py-12 md:px-6 md:py-20">
+          <header className="mb-8">
+            {post.imageUrl && (
+              <img 
+                src={post.imageUrl}
+                alt={post.title}
+                className="w-full h-64 object-cover rounded-xl mb-6 shadow-lg"
+              />
+            )}
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+              {post.title}
+            </h1>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-600 dark:text-gray-400">
+              <div className="flex items-center gap-1.5">
+                <Calendar className="h-4 w-4" />
+                <span>
+                  {new Date(post.createdAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                  })}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Clock className="h-4 w-4" />
+                <span>{post.readTime} min read</span>
+              </div>
+              {post.tags && post.tags.length > 0 && (
+                <div className="flex items-center gap-1.5">
+                  <Tag className="h-4 w-4" />
+                  <span>{post.tags.join(', ')}</span>
+                </div>
+              )}
+            </div>
+          </header>
+          
+          <div className="prose prose-lg dark:prose-invert max-w-none prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-headings:text-gray-900 dark:prose-headings:text-white prose-a:text-primary hover:prose-a:underline">
+            {post.content}
+          </div>
+        </article>
+      </main>
+      <Footer />
+    </div>
+  );
 }
